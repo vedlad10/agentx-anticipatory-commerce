@@ -210,6 +210,9 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path in ("/", "/index.html"):
             self.send(200, (HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
+        elif path == "/favicon.ico":
+            svg = b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#0f172a"/><path d="M16 6L9 18h6l-2 8 9-12h-6l2-8z" fill="#3b82f6"/></svg>'
+            self.send(200, svg, "image/svg+xml")
         elif path == "/api/samples":
             self.send(200, [{"label": l, "text": t} for l, t in SAMPLES])
         else:
